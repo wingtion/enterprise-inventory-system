@@ -1,0 +1,88 @@
+### ==========================================
+### AUTHENTICATION FLOW
+### ==========================================
+
+### 1. Register a New User
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "password123"
+}
+
+###
+
+### 2. Login to get JWT Token
+# Copy the token from the response of this request!
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "password123"
+}
+
+
+### ==========================================
+### PUBLIC ENDPOINTS (No Token Required)
+### ==========================================
+
+### Get All Products
+GET http://localhost:8080/api/products
+
+###
+
+
+### ==========================================
+### SECURED ENDPOINTS (JWT Token Required)
+### Paste the token you copied above after 'Bearer '
+### ==========================================
+
+### 1. Create a New Product
+POST http://localhost:8080/api/products
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc3MDU4NDk1MywiZXhwIjoxNzcwNjcxMzUzfQ.y6K_7rjHqQ4gFvOpK-XEOwGc2mxVnYzZu2JhUurKUvJTApuePWe_MFcaTszzBPYI
+
+{
+  "name": "Mechanical Keyboard",
+  "sku": "KB-99",
+  "unitPrice": 120.00,
+  "quantityInStock": 25,
+  "categoryId": 1
+}
+
+###
+
+### 2. Update a Product
+PUT http://localhost:8080/api/products/1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc3MDU4NDk1MywiZXhwIjoxNzcwNjcxMzUzfQ.y6K_7rjHqQ4gFvOpK-XEOwGc2mxVnYzZu2JhUurKUvJTApuePWe_MFcaTszzBPYI
+
+{
+  "name": "Updated Gaming Laptop",
+  "sku": "LP-1001",
+  "unitPrice": 1300.00,
+  "quantityInStock": 8,
+  "categoryId": 1
+}
+
+###
+
+### 3. Reduce Stock (Smart Logic Test)
+# This will reduce the stock of product 1 by 3
+PATCH http://localhost:8080/api/products/1/reduce-stock?quantity=3
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc3MDU4NDk1MywiZXhwIjoxNzcwNjcxMzUzfQ.y6K_7rjHqQ4gFvOpK-XEOwGc2mxVnYzZu2JhUurKUvJTApuePWe_MFcaTszzBPYI
+
+###
+
+### 5. Add Stock (Restock)
+# This will increase the stock of product 1 by 10
+PATCH http://localhost:8080/api/products/1/add-stock?quantity=10
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc3MDU4NTY4NCwiZXhwIjoxNzcwNjcyMDg0fQ.IKfAz02YRF74d1iUk-eJsMYSXz-Lvz2jzbkMsVroMSBYV5yhip_VwOrjA8--_5W3
+
+###
+
+### 4. Delete a Product
+DELETE http://localhost:8080/api/products/2
+Authorization: Bearer <PASTE_TOKEN_HERE>
