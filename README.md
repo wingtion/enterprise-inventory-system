@@ -1,6 +1,6 @@
 # Enterprise Inventory & Management System (Backend API)
 
-A professional-grade RESTful API built with **Java 21** and **Spring Boot 3.4**. This project demonstrates a production-ready backend architecture featuring JWT security, relational database management, and comprehensive automated testing.
+A RESTful API built with **Java 21** and **Spring Boot 3.4**. This project demonstrates a production-ready backend architecture featuring JWT security, relational database management, and comprehensive automated testing.
 
 ## Technical Highlights
 - **Architecture:** Layered Architecture (Controller-Service-Repository) with DTO Pattern.
